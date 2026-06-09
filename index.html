@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CallYa Roaming – Suchmatrix</title>
+<style>
+    :root{
+        --vf-red:#e60000;
+        --bg:#f3f4f6;
+        --card:#f7f7f8;
+        --text:#262626;
+        --muted:#6b7280;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;padding:14px;font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.35;font-size:14px;}
+    .container{max-width:1320px;margin:0 auto;background:#fff;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.08);padding:16px;}
+    h1{margin:0 0 8px;color:var(--vf-red);font-size:24px;line-height:1.15;}
+    .subinfo{font-size:13px;color:var(--muted);margin-bottom:10px;}
+    .toolbar{display:grid;grid-template-columns:minmax(260px,1fr) 140px 170px;gap:8px;margin:10px 0 14px;}
+    input[type=text], select{width:100%;padding:9px 11px;border:1px solid #cfcfd6;border-radius:6px;font-size:14px;background:#fff;}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px;}
+    .card{background:var(--card);border-left:4px solid #9aa0a6;border-radius:6px;padding:12px 14px;}
+    .card.red{border-left-color:var(--vf-red);}
+    .card h2{margin:0 0 8px;font-size:15px;color:#1f2937;}
+    .mini{color:var(--muted);font-size:12px;}
+    .section-title{margin:12px 0 8px;background:var(--vf-red);color:#fff;padding:8px 10px;border-radius:6px;font-size:15px;}
+    .resultline{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0 8px;font-size:12px;color:var(--muted);}
+    .tagrow{display:flex;gap:6px;flex-wrap:wrap;}
+    .tag{display:inline-block;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:600;color:#fff;}
+    .z1{background:#2e7d32} .z2{background:#1565c0} .z3{background:#ef6c00} .z4{background:#6a1b9a}
+    table{width:100%;border-collapse:collapse;font-size:13px;}
+    th, td{border:1px solid #e5e7eb;padding:7px 8px;text-align:left;vertical-align:top;}
+    th{background:#f8f8f9;position:sticky;top:0;z-index:1;white-space:nowrap;}
+    tbody tr:nth-child(even){background:#fbfbfc;}
+    tbody tr:hover{background:#f4f6f8;}
+    .country-wrap{max-height:68vh;overflow:auto;border:1px solid #e5e7eb;border-radius:8px;}
+    .yes{font-weight:700;color:#0a7a2f;}
+    .no{color:#9ca3af;font-weight:700;}
+    .country{white-space:nowrap;}
+    .no-results{display:none;color:var(--vf-red);font-weight:700;font-size:13px;margin:8px 0;}
+    details{margin-top:10px;background:#fafafa;border:1px solid #ececec;border-radius:6px;padding:8px 10px;}
+    summary{cursor:pointer;font-weight:600;}
+    .option{margin:8px 0 10px;padding-top:6px;border-top:1px dashed #d5d7dc;}
+    .option:first-of-type{border-top:none;padding-top:0;}
+    .line{margin:2px 0;}
+    .line span{display:inline-block;min-width:46px;}
+    .count-badge{display:inline-block;background:#eceff3;color:#374151;border-radius:999px;padding:3px 9px;font-size:12px;font-weight:600;}
+    @media (max-width:960px){
+        .grid{grid-template-columns:1fr;}
+        .toolbar{grid-template-columns:1fr;}
+        .country-wrap{max-height:none;}
+        .country{white-space:normal;}
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>CallYa Roaming – Suchmatrix</h1>
+    <div class="subinfo">Vodafone InfoDok 397 (April 2026)</div>
+
+    <div class="grid">
+        <div class="card">
+            <h2>Standard-Preise (ohne Datenpaket)</h2>
+            <div class="tagrow">
+                <span class="tag z1">Zone 1</span>
+                <span class="tag z2">Zone 2</span>
+                <span class="tag z3">Zone 3</span>
+                <span class="tag z4">Zone 4</span>
+            </div>
+            <details>
+                <summary>Preisübersicht öffnen</summary>
+                <table>
+                    <thead><tr><th>Leistung</th><th>Z1</th><th>Z2</th><th>Z3</th><th>Z4</th></tr></thead>
+                    <tbody>
+                        <tr><td>Abgehend nach DE/EU</td><td>0,09 €</td><td>0,19 €</td><td>0,29 €</td><td>2,99 €</td></tr>
+<tr><td>Abgehend in andere Zonen</td><td>2,99 €</td><td>2,99 €</td><td>2,99 €</td><td>2,99 €</td></tr>
+<tr><td>Eingehende Anrufe</td><td>kostenlos</td><td>0,19 €</td><td>0,29 €</td><td>2,99 €</td></tr>
+<tr><td>SMS senden</td><td>0,09 €</td><td>0,09 €</td><td>0,19 €</td><td>0,49 €</td></tr>
+<tr><td>Daten / MB</td><td>0,03 €</td><td>0,09 €</td><td>0,19 €</td><td>0,99 €</td></tr>
+                    </tbody>
+                </table>
+            </details>
+            <div class="mini" style="margin-top:8px;">Abrechnung: MB-genau · Preise inkl. MwSt.</div>
+        </div>
+
+        <div class="card red">
+            <h2>Empfohlene Travel-Optionen</h2>
+            <div class="mini" style="margin-bottom:8px;">Verfügbare Optionen (Buchung an 80808)</div>
+            <div class="option"><strong>Zone 2 – CallYa Travel</strong><div class="line"><span>Day:</span> 1 GB · 4,99 € · Text <strong>Travel1</strong></div><div class="line"><span>Week:</span> 5 GB · 9,99 € · Text <strong>Travel2</strong></div><div class="line"><span>Talk:</span> 200 Units · 9,99 € · Text <strong>Travel9</strong></div></div><div class="option"><strong>Zone 3 – CallYa Travel World</strong><div class="line"><span>Day:</span> 250 MB · 4,99 € · Text <strong>World1</strong></div><div class="line"><span>Week:</span> 1 GB · 9,99 € · Text <strong>World2</strong></div><div class="line"><span>Talk:</span> 100 Units · 9,99 € · Text <strong>World9</strong></div></div><div class="option"><strong>Zone 4 – CallYa Travel Select</strong><div class="line"><span>Day:</span> 100 MB · 4,99 € · Text <strong>Select1</strong></div><div class="line"><span>Week:</span> 250 MB · 9,99 € · Text <strong>Select2</strong></div><div class="line"><span>Talk:</span> 50 Units · 9,99 € · Text <strong>Select9</strong></div></div>
+            <div class="mini">Buchbar per SMS an 80808 oder via *100#.</div>
+        </div>
+    </div>
+
+    <div class="section-title">Länderliste / Suche</div>
+    <div class="toolbar">
+        <input type="text" id="searchInput" placeholder="Land, Gebiet oder Technik suchen …" oninput="filterCountries()">
+        <select id="zoneFilter" onchange="filterCountries()">
+            <option value="all">Alle Zonen</option>
+            <option value="1">Zone 1</option>
+            <option value="2">Zone 2</option>
+            <option value="3">Zone 3</option>
+            <option value="4">Zone 4</option>
+        </select>
+        <select id="techFilter" onchange="filterCountries()">
+            <option value="all">Alle Techniken</option>
+            <option value="3g">nur 3G = Ja</option>
+            <option value="4g">nur 4G = Ja</option>
+            <option value="volte">nur VoLTE = Ja</option>
+            <option value="5g">nur 5G = Ja</option>
+        </select>
+    </div>
+    <div class="resultline">
+        <div>Suche über Land, Zone und Technikspalten</div>
+        <div><span class="count-badge" id="resultInfo">223 Einträge gefunden</span></div>
+    </div>
+    <div class="no-results" id="noResults">Keine passenden Einträge gefunden.</div>
+
+    <div class="country-wrap">
+        <table id="countryTable">
+            <thead>
+                <tr>
+                    <th>Land / Gebiet</th>
+                    <th>Zone</th>
+                    <th>3G</th>
+                    <th>4G</th>
+                    <th>VoLTE</th>
+                    <th>5G</th>
+                </tr>
+            </thead>
+            <tbody>
+                
+    <tr data-zone="3" data-search="Afghanistan Zone 3 Ja Ja - -">
+        <td class="country"><strong>Afghanistan</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Ägypten Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Ägypten</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Albanien Zone 2 Ja Ja Ja Ja">
+        <td class="country"><strong>Albanien</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Algerien Zone 3 Ja Ja - -">
+        <td class="country"><strong>Algerien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Amerikanische Jungferninseln (Virgin Islands; USA) Zone 2 Ja Ja Ja -">
+        <td class="country"><strong>Amerikanische Jungferninseln (Virgin Islands; USA)</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Amerikanisch-Samoa Zone 3 - Ja Ja -">
+        <td class="country"><strong>Amerikanisch-Samoa</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Andorra Zone 2 Ja Ja - Ja">
+        <td class="country"><strong>Andorra</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Angola Zone 4 Ja - - -">
+        <td class="country"><strong>Angola</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Anguilla Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Anguilla</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Antigua &amp; Barbuda Zone 3 - Ja Ja -">
+        <td class="country"><strong>Antigua &amp; Barbuda</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Äquatorialguinea Zone 4 Ja - Ja -">
+        <td class="country"><strong>Äquatorialguinea</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Argentinien Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Argentinien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Armenien Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Armenien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Aruba (ehem. Niederl. Antillen) Zone 3 - Ja - -">
+        <td class="country"><strong>Aruba (ehem. Niederl. Antillen)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Aserbaidschan Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Aserbaidschan</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Äthiopien Zone 4 Ja Ja Ja Ja">
+        <td class="country"><strong>Äthiopien</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Australien Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Australien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Bahamas Zone 3 Ja Ja - -">
+        <td class="country"><strong>Bahamas</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Bahrain Zone 3 - Ja Ja Ja">
+        <td class="country"><strong>Bahrain</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Bangladesch Zone 3 Ja Ja - -">
+        <td class="country"><strong>Bangladesch</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Barbados Zone 3 Ja Ja - -">
+        <td class="country"><strong>Barbados</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Belarus (Weißrussland) Zone 3 Ja - - -">
+        <td class="country"><strong>Belarus (Weißrussland)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Belgien Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Belgien</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Belize Zone 3 Ja Ja - -">
+        <td class="country"><strong>Belize</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Benin Zone 3 Ja - Ja -">
+        <td class="country"><strong>Benin</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Bermuda Zone 3 - Ja Ja Ja">
+        <td class="country"><strong>Bermuda</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Bhutan Zone 4 Ja Ja - -">
+        <td class="country"><strong>Bhutan</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Bolivien Zone 4 Ja - - -">
+        <td class="country"><strong>Bolivien</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Bonaire (ehem. Niederl. Antillen) Zone 3 - Ja - -">
+        <td class="country"><strong>Bonaire (ehem. Niederl. Antillen)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Bosnien-Herzegowina Zone 2 Ja - - -">
+        <td class="country"><strong>Bosnien-Herzegowina</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Botswana Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Botswana</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Brasilien Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Brasilien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Britische Jungferninseln Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Britische Jungferninseln</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Brunei Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Brunei</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Bulgarien Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Bulgarien</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Burkina Faso Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Burkina Faso</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Burundi Zone 4 - - Ja -">
+        <td class="country"><strong>Burundi</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Cayman Inseln Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Cayman Inseln</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Chile Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Chile</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="China Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>China</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Costa Rica Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Costa Rica</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Curacao (ehem. Niederl. Antillen) Zone 3 - Ja - -">
+        <td class="country"><strong>Curacao (ehem. Niederl. Antillen)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Dänemark Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Dänemark</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Deutschland Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Deutschland</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Dominica Zone 3 Ja - Ja -">
+        <td class="country"><strong>Dominica</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Dominikanische Republik Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Dominikanische Republik</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Dschibuti Zone 4 Ja Ja - -">
+        <td class="country"><strong>Dschibuti</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Ecuador Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Ecuador</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="El Salvador Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>El Salvador</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Elfenbeinküste Zone 3 Ja Ja - -">
+        <td class="country"><strong>Elfenbeinküste</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Estland Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Estland</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Faröer Inseln (Dänemark) Zone 2 Ja Ja Ja Ja">
+        <td class="country"><strong>Faröer Inseln (Dänemark)</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Fidschi Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Fidschi</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Finnland Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Finnland</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Frankreich Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Frankreich</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Französich Guyana (Frankreich) Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Französich Guyana (Frankreich)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Französisch-Polynesien Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Französisch-Polynesien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Gabun Zone 3 Ja Ja - -">
+        <td class="country"><strong>Gabun</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Gambia Zone 4 Ja Ja - Ja">
+        <td class="country"><strong>Gambia</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Georgien Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Georgien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Ghana Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Ghana</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Grenada Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Grenada</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Gibraltar (Großbritannien) Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Gibraltar (Großbritannien)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Griechenland Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Griechenland</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Grönland (Dänemark) Zone 2 - Ja Ja -">
+        <td class="country"><strong>Grönland (Dänemark)</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Großbritannien (ohne Kanalinseln) Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Großbritannien (ohne Kanalinseln)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Guam (USA) Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Guam (USA)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Guadeloupe (Frankreich) Zone 1 Ja Ja Ja -">
+        <td class="country"><strong>Guadeloupe (Frankreich)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Guatemala Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Guatemala</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Guinea Zone 3 Ja Ja - -">
+        <td class="country"><strong>Guinea</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Guinea-Bissau Zone 3 Ja - - -">
+        <td class="country"><strong>Guinea-Bissau</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Guayana Zone 3 Ja - - -">
+        <td class="country"><strong>Guayana</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Haiti (über Jamaika) Zone 3 Ja Ja - -">
+        <td class="country"><strong>Haiti (über Jamaika)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Honduras Zone 3 Ja Ja - -">
+        <td class="country"><strong>Honduras</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Hongkong (China) Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Hongkong (China)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Indien Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Indien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Indonesien Zone 3 - Ja Ja Ja">
+        <td class="country"><strong>Indonesien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Irak Zone 3 Ja Ja - -">
+        <td class="country"><strong>Irak</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Iran Zone 3 Ja Ja - -">
+        <td class="country"><strong>Iran</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Irland Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Irland</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Island Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Island</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Isle of Man (Großbritannien) Zone 2 Ja Ja - -">
+        <td class="country"><strong>Isle of Man (Großbritannien)</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Israel Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Israel</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Italien Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Italien</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Jamaika Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Jamaika</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Jan Mayen (Norwegen) Zone 1 Ja Ja Ja -">
+        <td class="country"><strong>Jan Mayen (Norwegen)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Japan Zone 3 Ja - Ja Ja">
+        <td class="country"><strong>Japan</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Jemen Zone 4 - - - -">
+        <td class="country"><strong>Jemen</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Jersey (Großbritannien) Zone 2 Ja Ja Ja Ja">
+        <td class="country"><strong>Jersey (Großbritannien)</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Jordanien Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Jordanien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Kambodscha Zone 3 - Ja - -">
+        <td class="country"><strong>Kambodscha</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Kamerun Zone 3 Ja Ja - -">
+        <td class="country"><strong>Kamerun</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Kanada Zone 2 Ja Ja Ja Ja">
+        <td class="country"><strong>Kanada</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Kapverdische Inseln Zone 3 Ja Ja - -">
+        <td class="country"><strong>Kapverdische Inseln</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Kasachstan Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Kasachstan</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Katar Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Katar</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Kenia Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Kenia</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Kirgistan Zone 3 Ja Ja - -">
+        <td class="country"><strong>Kirgistan</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Kiribati Zone 4 Ja - - -">
+        <td class="country"><strong>Kiribati</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Kolumbien Zone 3 Ja - Ja -">
+        <td class="country"><strong>Kolumbien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Komoren Zone 3 Ja - - -">
+        <td class="country"><strong>Komoren</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Kongo (Republik, Brazzaville) Zone 3 Ja - - -">
+        <td class="country"><strong>Kongo (Republik, Brazzaville)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Kongo (Dem. Republik) Zone 3 Ja - - -">
+        <td class="country"><strong>Kongo (Dem. Republik)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Kosovo Zone 2 Ja Ja - Ja">
+        <td class="country"><strong>Kosovo</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Kroatien Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Kroatien</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Kuba Zone 4 Ja - - -">
+        <td class="country"><strong>Kuba</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Kuwait Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Kuwait</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Laos Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Laos</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Lesotho Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Lesotho</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Lettland Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Lettland</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Libanon Zone 3 Ja Ja - -">
+        <td class="country"><strong>Libanon</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Liberia Zone 3 Ja - - -">
+        <td class="country"><strong>Liberia</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Libyen Zone 4 Ja - - -">
+        <td class="country"><strong>Libyen</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Liechtenstein Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Liechtenstein</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Litauen Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Litauen</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Luxemburg Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Luxemburg</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Macau (China) Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Macau (China)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Madagaskar Zone 3 Ja Ja - -">
+        <td class="country"><strong>Madagaskar</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Malawi Zone 3 Ja Ja - -">
+        <td class="country"><strong>Malawi</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Malaysia Zone 3 - Ja Ja Ja">
+        <td class="country"><strong>Malaysia</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Malediven Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Malediven</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Mali Zone 3 Ja Ja - -">
+        <td class="country"><strong>Mali</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Malta Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Malta</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Maritime Services/Schiffe (z.B. Kreuzfahrten, Fähren) Zone 4 - Ja - -">
+        <td class="country"><strong>Maritime Services/Schiffe (z.B. Kreuzfahrten, Fähren)</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Marokko Zone 3 Ja Ja - -">
+        <td class="country"><strong>Marokko</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Martinique (Frankreich) Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Martinique (Frankreich)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Mauretanien Zone 4 Ja - - -">
+        <td class="country"><strong>Mauretanien</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Mauritius Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Mauritius</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Mexiko Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Mexiko</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Mayotte (Frankreich) Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Mayotte (Frankreich)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Moldau (Republik) Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Moldau (Republik)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Monaco Zone 2 Ja Ja - Ja">
+        <td class="country"><strong>Monaco</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Mongolei Zone 3 Ja Ja - -">
+        <td class="country"><strong>Mongolei</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Montenegro Zone 2 Ja Ja Ja Ja">
+        <td class="country"><strong>Montenegro</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Montserrat Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Montserrat</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Mosambik Zone 3 Ja Ja - -">
+        <td class="country"><strong>Mosambik</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Myanmar Zone 3 Ja Ja - -">
+        <td class="country"><strong>Myanmar</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Namibia Zone 4 Ja Ja - -">
+        <td class="country"><strong>Namibia</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Nepal Zone 3 Ja Ja - -">
+        <td class="country"><strong>Nepal</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Neukaledonien Zone 4 Ja - - -">
+        <td class="country"><strong>Neukaledonien</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Neuseeland Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Neuseeland</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Nicaragua Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Nicaragua</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Niederlande Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Niederlande</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Niger Zone 3 Ja Ja - -">
+        <td class="country"><strong>Niger</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Nigeria Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Nigeria</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Nordmazedonien Zone 2 Ja Ja - -">
+        <td class="country"><strong>Nordmazedonien</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Norfolk Island (Australien) Zone 4 - - - -">
+        <td class="country"><strong>Norfolk Island (Australien)</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Norwegen Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Norwegen</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Oman Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Oman</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Österreich Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Österreich</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Osttimor Zone 4 - - - -">
+        <td class="country"><strong>Osttimor</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Pakistan Zone 3 Ja - - -">
+        <td class="country"><strong>Pakistan</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Palästinische Gebiete Zone 3 Ja - - -">
+        <td class="country"><strong>Palästinische Gebiete</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Palau Zone 3 - Ja Ja -">
+        <td class="country"><strong>Palau</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Panama Zone 3 Ja - Ja Ja">
+        <td class="country"><strong>Panama</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Papua-Neuguinea Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Papua-Neuguinea</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Paraguay Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Paraguay</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Peru Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Peru</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Philippinen Zone 3 - Ja Ja Ja">
+        <td class="country"><strong>Philippinen</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Polen Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Polen</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Portugal (inkl. Azoren &amp; Madeira) Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Portugal (inkl. Azoren &amp; Madeira)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Puerto Rico (USA) Zone 3 - Ja Ja Ja">
+        <td class="country"><strong>Puerto Rico (USA)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Reunion (Frankreich) Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Reunion (Frankreich)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Roaming im Flugzeug Zone 4 - - - -">
+        <td class="country"><strong>Roaming im Flugzeug</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Ruanda Zone 3 Ja Ja - -">
+        <td class="country"><strong>Ruanda</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Rumänien Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Rumänien</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Salomon-Inseln Zone 4 - - - -">
+        <td class="country"><strong>Salomon-Inseln</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Sambia Zone 3 Ja Ja - -">
+        <td class="country"><strong>Sambia</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Samoa Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Samoa</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="San Marino (über italien. Netz) Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>San Marino (über italien. Netz)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Saudi-Arabien Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Saudi-Arabien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Schweden Zone 1 Ja Ja Ja -">
+        <td class="country"><strong>Schweden</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Schweiz Zone 2 Ja Ja Ja Ja">
+        <td class="country"><strong>Schweiz</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Senegal Zone 3 Ja - - Ja">
+        <td class="country"><strong>Senegal</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Serbien Zone 2 Ja Ja - -">
+        <td class="country"><strong>Serbien</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Seychellen Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Seychellen</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Sierra Leone Zone 3 Ja - - -">
+        <td class="country"><strong>Sierra Leone</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Simbabwe Zone 4 Ja Ja - -">
+        <td class="country"><strong>Simbabwe</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Singapur Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Singapur</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Slowakei Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Slowakei</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Slowenien Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Slowenien</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Spanien (inkl. Kanarische Inseln) Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Spanien (inkl. Kanarische Inseln)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Sri Lanka Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Sri Lanka</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="St. Barth/St. Barthelemy (Frankreich) Zone 1 Ja Ja Ja -">
+        <td class="country"><strong>St. Barth/St. Barthelemy (Frankreich)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="St. Kitts Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>St. Kitts</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="St. Lucia Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>St. Lucia</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="St. Maarten (ehem. Niederl. Antillen) Zone 3 - Ja - -">
+        <td class="country"><strong>St. Maarten (ehem. Niederl. Antillen)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="St. Martin (Frankreich) Zone 1 Ja Ja Ja -">
+        <td class="country"><strong>St. Martin (Frankreich)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="St. Pierre et Miquelon Zone 3 - Ja - -">
+        <td class="country"><strong>St. Pierre et Miquelon</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="St. Vincent und die Grenadine Zone 3 - Ja Ja -">
+        <td class="country"><strong>St. Vincent und die Grenadine</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Südafrika Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Südafrika</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Süd-Korea Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Süd-Korea</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Süd-Sudan Zone 3 Ja Ja - -">
+        <td class="country"><strong>Süd-Sudan</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Surinam Zone 3 Ja Ja - -">
+        <td class="country"><strong>Surinam</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Svalbad (Norwegen) Zone 1 Ja Ja Ja -">
+        <td class="country"><strong>Svalbad (Norwegen)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Swasiland (Eswantini) Zone 3 Ja Ja - -">
+        <td class="country"><strong>Swasiland (Eswantini)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Tadschikistan Zone 3 Ja Ja - -">
+        <td class="country"><strong>Tadschikistan</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Taiwan Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Taiwan</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Tansania Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Tansania</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Thailand Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Thailand</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Togo Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Togo</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Tonga Zone 3 Ja Ja - -">
+        <td class="country"><strong>Tonga</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Trinidad und Tobago Zone 3 Ja Ja - -">
+        <td class="country"><strong>Trinidad und Tobago</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Tschad Zone 3 Ja Ja - -">
+        <td class="country"><strong>Tschad</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Tschechische Republik Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Tschechische Republik</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Tunesien Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Tunesien</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="2" data-search="Türkei (inkl. Nordzypern) Zone 2 Ja Ja Ja Ja">
+        <td class="country"><strong>Türkei (inkl. Nordzypern)</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Turkmenistan Zone 4 - - - -">
+        <td class="country"><strong>Turkmenistan</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Turks und Caicosinseln Zone 3 Ja Ja Ja -">
+        <td class="country"><strong>Turks und Caicosinseln</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Uganda Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Uganda</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Ukraine Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Ukraine</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Ungarn Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Ungarn</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Uruguay Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Uruguay</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="2" data-search="USA Zone 2 Ja Ja Ja Ja">
+        <td class="country"><strong>USA</strong></td>
+        <td><span class="tag z2">Z2</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Usbekistan Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Usbekistan</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Vanuatu Zone 3 Ja Ja - -">
+        <td class="country"><strong>Vanuatu</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Vatikan Stadt (über italien. Netz) Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Vatikan Stadt (über italien. Netz)</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="4" data-search="Venezuela Zone 4 Ja Ja - -">
+        <td class="country"><strong>Venezuela</strong></td>
+        <td><span class="tag z4">Z4</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Vereinigte Arabische Emirate Zone 3 Ja Ja - Ja">
+        <td class="country"><strong>Vereinigte Arabische Emirate</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Vietnam Zone 3 Ja Ja Ja Ja">
+        <td class="country"><strong>Vietnam</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Westsahara (über Marokko) Zone 3 Ja Ja - -">
+        <td class="country"><strong>Westsahara (über Marokko)</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="3" data-search="Zentralafrikanische Republik Zone 3 Ja Ja - -">
+        <td class="country"><strong>Zentralafrikanische Republik</strong></td>
+        <td><span class="tag z3">Z3</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="no">–</span></td>
+        <td><span class="no">–</span></td>
+    </tr>
+    <tr data-zone="1" data-search="Zypern Zone 1 Ja Ja Ja Ja">
+        <td class="country"><strong>Zypern</strong></td>
+        <td><span class="tag z1">Z1</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+        <td><span class="yes">Ja</span></td>
+    </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <details>
+        <summary>Wichtige Hinweise</summary>
+        <ul>
+            <li>Innerhalb der EU (Zone 1) gelten die nationalen Konditionen ohne zusätzliche Roaming-Aufschläge.</li>
+            <li>Anrufe aus Deutschland ins EU-Ausland sind kein Roaming.</li>
+            <li>Rufnummern im Ausland immer im internationalen Format wählen: +49 + Vorwahl ohne 0 + Rufnummer.</li>
+            <li>Kontostand prüfen: kostenlos per *100#.</li>
+            <li>Guthaben-Aufladung im Ausland u. a. via CallNow, Komfort-Aufladung, Online-Aufladung oder MeinVodafone-App.</li>
+        </ul>
+    </details>
+</div>
+<script>
+function normalizeText(v){
+    return (v || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+}
+function filterCountries(){
+    const text = normalizeText(document.getElementById('searchInput').value);
+    const zone = document.getElementById('zoneFilter').value;
+    const tech = document.getElementById('techFilter').value;
+    const rows = document.querySelectorAll('#countryTable tbody tr');
+    let visible = 0;
+    rows.forEach(row => {
+        const search = normalizeText(row.getAttribute('data-search') || row.innerText || '');
+        const rowZone = row.getAttribute('data-zone');
+        const cells = row.querySelectorAll('td');
+        const has3g = cells[2]?.innerText.trim() === 'Ja';
+        const has4g = cells[3]?.innerText.trim() === 'Ja';
+        const hasVolte = cells[4]?.innerText.trim() === 'Ja';
+        const has5g = cells[5]?.innerText.trim() === 'Ja';
+        const matchesText = search.includes(text);
+        const matchesZone = zone === 'all' || rowZone === zone;
+        const matchesTech = tech === 'all' || (tech === '3g' && has3g) || (tech === '4g' && has4g) || (tech === 'volte' && hasVolte) || (tech === '5g' && has5g);
+        row.style.display = (matchesText && matchesZone && matchesTech) ? '' : 'none';
+        if(row.style.display !== 'none') visible++;
+    });
+    document.getElementById('resultInfo').innerText = visible + ' Einträge gefunden';
+    document.getElementById('noResults').style.display = visible ? 'none' : 'block';
+}
+filterCountries();
+</script>
+</body>
+</html>
